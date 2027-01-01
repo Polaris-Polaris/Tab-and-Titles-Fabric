@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "tabandtitles",
+  "name": "TAB & Titles",
+  "version": "${release}",
+  "icon": "assets/tabandtitles/icon.png",
+  "license": "GPL-3.0-only",
+  "environment": "server",
+  "entrypoints": {"server": ["tt.Titles"]},
+  "mixins": ["tt.mixins.json"],
+  "depends": {"minecraft": "${minecraft}", "java": ">=25", "fabricloader": ">=0.19.5", "fabric-api": "*"}
+}

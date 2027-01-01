@@ -1,0 +1,57 @@
+# TAB & Titles · 服务端配置 / server settings
+configVersion: 1
+autoMigrate: false
+features:
+  # force_on / force_off / optional_on / optional_off
+  display:
+    header: optional_on
+    footer: optional_on
+    tab: optional_on
+    head: optional_on
+    actionbar: optional_on
+    bossbar: optional_on
+    notices: optional_on
+  bossBar:
+    mode: "off"   # "off" / changes / always / near
+    interval: 20
+    duration: 80
+    threshold: 80
+    color: rarity
+    segments: 0
+    format: "%title%  ·  %current%/%goal%  %percent%%  %state%"
+    waiting: "累计已达标，等待新成就"
+    waitingEn: "Waiting for a new advancement"
+    formats: {}
+    colors: {}
+    exclude: []
+  actionBar:
+    mode: "off"   # "off" / changes / always
+    interval: 20
+    width: 10
+    color: "#80EF99"
+    format: "%title%  %bar%  %current%/%goal%  %percent%%  %state%"
+    filled: "▰"
+    empty: "▱"
+    waiting: "等待新成就"
+    waitingEn: "Waiting for a new advancement"
+    formats: {}
+    exclude: []
+  ranking:
+    enabled: false
+    boards: [collection, rarity, progress]
+    size: 54
+    limit: 100
+    refreshTicks: 60
+    row: "#%rank%  %name%  ·  %score%"
+    heading: "%type%  %page%/%pages%"
+    icons: [gold_block, iron_block, copper_block, paper]
+    colors: ["#FFD55C", "#E0EBFF", "#EE9866", "#FFFFFF"]
+    filler: gray_stained_glass_pane
+  backup:
+    enabled: false
+    minutes: 60
+    keep: 24
+  permissions:
+    enabled: false
+    prefix: tabandtitles
+    opFallback: true

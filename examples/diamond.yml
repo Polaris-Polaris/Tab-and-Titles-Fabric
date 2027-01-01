@@ -1,0 +1,7 @@
+name: 闪耀时刻
+rarity: rare
+category: 进度
+icon: minecraft:diamond
+conditions:
+  - type: ADVANCEMENT
+    id: minecraft:story/mine_diamond

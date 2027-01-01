@@ -1,0 +1,110 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.17.21'
+}
+def mcVersion = '26.3'
+def modVersion = '1.0.0-beta.2'
+version = "${modVersion}+mc${mcVersion}"
+def migration = providers.gradleProperty('migration').isPresent()
+group = 'tabandtitles'
+repositories {
+    mavenCentral()
+    maven {
+        url = 'https://maven.nucleoid.xyz/'
+        content { includeGroup 'eu.pb4' }
+    }
+}
+java { toolchain.languageVersion = JavaLanguageVersion.of(25) }
+dependencies {
+    // Never embed optional integrations. The local property allows offline verification.
+    if (providers.gradleProperty('compatDir').isPresent()) {
+        def dir = file(providers.gradleProperty('compatDir').get())
+        compileOnly files(new File(dir,'papi.jar'), new File(dir,'lp.jar'))
+    } else {
+        compileOnly('eu.pb4:placeholder-api:3.2.0+26.3') { transitive = false }
+        compileOnly('net.luckperms:api:5.4') { transitive = false }
+    }
+    minecraft "com.mojang:minecraft:${mcVersion}"
+    implementation 'net.fabricmc:fabric-loader:0.20.1'
+    implementation 'net.fabricmc.fabric-api:fabric-api:0.169.0+26.3'
+    implementation include('org.yaml:snakeyaml:2.4')
+    if (migration) include 'org.xerial:sqlite-jdbc:3.49.1.0'
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+jar {
+    archiveBaseName = "Tab&Titles-fabric-${mcVersion}"
+    archiveVersion = modVersion
+    if (migration) archiveClassifier = 'migration'
+    from 'LICENSE'
+}
+
+sourceSets {
+    main { java.srcDir 'src/shared/java' }
+    verification {
+        java.srcDir 'verification/java'
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath = output + compileClasspath
+    }
+}
+tasks.register('verifyTitles', JavaExec) {
+    dependsOn verificationClasses
+    classpath = sourceSets.verification.runtimeClasspath
+    mainClass = 'tt.ConfigChecks'
+    systemProperty 'java.awt.headless', 'true'
+    systemProperty 'file.encoding', 'UTF-8'
+}
+tasks.named('test') { dependsOn 'verifyTitles' }
+
+// Opt-in Fabric integration probe. Never included in the release JARs.
+sourceSets {
+    probe {
+        java.srcDir 'verification/server/java'
+        resources.srcDir 'verification/server/resources'
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    }
+}
+tasks.register('probeJar', Jar) {
+    archiveFileName = 'probe.jar'
+    destinationDirectory = layout.buildDirectory.dir('verification')
+    from sourceSets.probe.output
+}
+
+// Only the versioned display protocol is shared by these two independent mods.
+sourceSets {
+    main { java.srcDir 'src/wire/java' }
+    companion {
+        java.srcDirs 'src/client/java','src/wire/java'
+        resources.srcDir 'src/client/resources'
+        compileClasspath += sourceSets.main.compileClasspath
+    }
+}
+tasks.register('companionJar', Jar) {
+    dependsOn companionClasses
+    archiveFileName = "Tab&Titles-Client-fabric-${mcVersion}-${modVersion}.jar"
+    from sourceSets.companion.output
+    from 'LICENSE'
+}
+tasks.named('assemble') { dependsOn 'companionJar' }
+
+// Use the same release and supported game version in both Fabric manifests.
+def manifestVersions = [release: project.version.toString(), minecraft: mcVersion]
+['processResources','processCompanionResources'].each { resourceTask ->
+    tasks.named(resourceTask) {
+        inputs.properties(manifestVersions)
+        filesMatching('fabric.mod.json') { expand(manifestVersions) }
+    }
+}
+
+sourceSets {
+    clientChecks {
+        java.srcDir 'verification/client/java'
+        compileClasspath += sourceSets.companion.output + sourceSets.companion.compileClasspath
+        runtimeClasspath = output + compileClasspath
+    }
+}
+tasks.register('verifyCompanion', JavaExec) {
+    dependsOn clientChecksClasses
+    classpath = sourceSets.clientChecks.runtimeClasspath
+    mainClass = 'tt.client.ClientChecks'
+    systemProperty 'java.awt.headless', 'true'
+}
+tasks.named('test') { dependsOn 'verifyCompanion' }

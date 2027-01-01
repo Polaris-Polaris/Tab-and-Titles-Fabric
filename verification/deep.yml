@@ -1,0 +1,38 @@
+levels:
+  source: BLOCKS_MINED:minecraft:stone
+  notify: true
+  progressBar: true
+  tiers:
+  - at: 0
+    icon: minecraft:wooden_pickaxe
+  - at: 5000
+    icon: minecraft:stone_pickaxe
+    name: 资深矿工
+    effect: shine
+    glint: true
+    colors:
+    - '#55AAFF'
+    - '#88FFBB'
+name: 岩层之下
+rarity: myth
+category: 测试
+icon: minecraft:name_tag
+colors:
+- '#FF9281'
+- '#FFCE78'
+mode: ALL
+advancementLast: true
+conditions:
+- type: BLOCKS_MINED
+  id: minecraft:stone
+  target: 100
+- type: ADVANCEMENT
+  id: minecraft:story/mine_diamond
+autoEquip: false
+first: true
+keepParent: true
+allowParent: true
+weight: 0
+animationInterval: 0
+durationSeconds: 0
+extraKey: preserved

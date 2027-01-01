@@ -1,0 +1,83 @@
+# TAB & Titles · 时间单位为游戏刻，正常速度每秒 20 刻
+server: "TAB & Titles"
+header: "%server%\n在线 %online%/%max% · BOT %bots% · TPS %tps% · MSPT %mspt%"
+footer: "%announcement%"
+row: "%title%%player%  ❤ %health%  %ping%ms"
+bot: "[BOT] "
+announcements: ["G · 称号菜单", "/tt · Titles"]
+rotation: 200
+interval: 10
+showTab: true
+head: true
+messages: true
+# 配置好 Styled Chat 的 %tabandtitles:title% 后可切换消息渲染，卸载后自动恢复。
+styledChatOwnsMessages: false
+animate: true
+# wave 渐变、rainbow 彩虹、type 打字、frames 逐帧、none 静态
+headerEffect: wave
+frames: []
+palette: ["#8EDDFC", "#FFFFFF", "#B3EFC4"]
+randomAnnouncement: false
+pingGood: 60
+pingBad: 150
+sorting: [human, priority, rarity, name]
+priorities: {}
+# 首获纪念称号 ID 留空则不额外发放
+first: true
+firstMark: "★"
+firstGlow: true
+firstAnnounce: true
+firstTitle: ""
+# 在此配置稀有度，或将定义放入 rarities/。
+rarities: {}
+# 每项可独立开关，%message% 表示保留原版消息（含死亡原因）
+chat: true
+joins: true
+leaves: true
+deaths: true
+chatName: "%title%%message%"
+joinFormat: "%title%%message%"
+leaveFormat: "%title%%message%"
+deathFormat: "%title%%message%"
+prefixFormat: "[%label%] "
+headFormat: "%title%"
+botRow: "%title%%player%"
+showBots: true
+countBots: false
+botNotices: false
+mergeHud: true
+# 变量支持 #RRGGBB 形式的颜色，& 后接 # 和六位颜色代码
+goodColor: "#80EF99"
+warnColor: "#FFDB77"
+badColor: "#FF7979"
+tpsGood: 19
+tpsBad: 15
+msptGood: 35
+msptBad: 50
+healthGood: 0.8
+healthBad: 0.3
+# 动画间隔单位为游戏刻。0 跟随 interval
+animationInterval: 0
+# 支持 wave、rainbow、type、frames、gradient、shine、breathe、none
+titleEffect: wave
+# 单箱 0–26，删除某个键可隐藏按钮，使用 {} 隐藏全部。图标跟随功能。
+menuButtons: {previous: 18, filter: 19, category: 20, rarity: 21, page: 22, unequip: 23, search: 24, close: 25, next: 26}
+# none 关闭，clear 透明，或使用原版染色名，如 gray、black、light_blue。
+menuGlass: none
+# 玩家可用 /tt layout 覆盖 single、double、split
+menuMode: single
+largeButtons: {previous: 45, close: 49, next: 53}
+singleSlots: {}
+doubleSlots: {}
+menuOrder: []
+periodZone: Asia/Shanghai
+rewardCommandsEnabled: false
+menuName: "TAB & Titles"
+lockedIcon: minecraft:flint
+language: auto
+# 自定义通知，留空使用中英文默认文字
+unlockText: ""
+firstText: ""
+summaryThreshold: 4
+# 标记为 lowImpact 时，TAB 刷新间隔至少为 20 刻
+lowImpact: false

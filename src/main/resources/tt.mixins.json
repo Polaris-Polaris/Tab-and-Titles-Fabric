@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "tt.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": ["PlayerDisplay", "JoinNotice", "BotListing", "StatAccess", "AdvancementAccess", "PlayerHooks", "Placement", "HudMerge", "TabEntries"],
+  "injectors": {"defaultRequire": 1}
+}
+
+

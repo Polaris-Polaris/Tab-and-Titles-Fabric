@@ -1,0 +1,7 @@
+name: 工具终结者
+rarity: legendary
+category: 损耗
+icon: minecraft:anvil
+conditions:
+  - type: ITEMS_BROKEN
+    target: 10

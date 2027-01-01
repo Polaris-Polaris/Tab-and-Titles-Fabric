@@ -1,0 +1,19 @@
+name: 逻辑之光
+rarity: legendary
+category: 生电
+icon: minecraft:repeater
+weight: 10
+effect: breathe
+conditions:
+  - type: COUNT
+    count: 2
+    children:
+      - type: PLACED
+        id: minecraft:repeater
+        target: 100
+      - type: PLACED
+        id: minecraft:comparator
+        target: 100
+      - type: PLACED
+        id: minecraft:redstone_wire
+        target: 1000

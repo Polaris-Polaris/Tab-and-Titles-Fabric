@@ -1,0 +1,22 @@
+{
+  "ttclient.title": "Display settings",
+  "ttclient.unsupported": "This server does not offer TAB & Titles settings",
+  "ttclient.loading": "Reading server settings…",
+  "ttclient.timeout": "No response. Reopen to retry.",
+  "ttclient.header": "TAB header",
+  "ttclient.footer": "TAB footer",
+  "ttclient.tab": "TAB titles",
+  "ttclient.head": "Nameplate titles",
+  "ttclient.actionbar": "ActionBar",
+  "ttclient.bossbar": "BossBar",
+  "ttclient.notices": "Unlock notices",
+  "ttclient.on": "Shown",
+  "ttclient.off": "Hidden",
+  "ttclient.locked": "Locked · %s",
+  "ttclient.disabled": "Disabled",
+  "ttclient.reset": "Reset",
+  "ttclient.menu": "Titles",
+  "ttclient.done": "Done",
+  "ttclient.hint": "Only affects your view. Saved automatically.",
+  "key.tabandtitles_client.settings": "TAB & Titles · Display settings"
+}

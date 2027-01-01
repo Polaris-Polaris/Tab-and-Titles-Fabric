@@ -1,0 +1,13 @@
+package tt.mixin;
+
+import java.util.List;
+import net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Mutable;
+import org.spongepowered.asm.mixin.gen.Accessor;
+
+@Mixin(ClientboundPlayerInfoUpdatePacket.class)
+public interface TabEntries {
+    @Mutable @Accessor("entries")
+    void ttEntries(List<ClientboundPlayerInfoUpdatePacket.Entry> entries);
+}

@@ -1,0 +1,16 @@
+rarities:
+  common:
+    name: 普通
+    weight: 10
+    colors: ["#C3D4DB"]
+    broadcast: false
+  rare:
+    name: 稀有
+    weight: 20
+    colors: ["#5BBEE3", "#D5F6FF"]
+    broadcast: false
+  legendary:
+    name: 传说
+    weight: 30
+    colors: ["#FF983D", "#FFF0A0", "#FFCA44"]
+    broadcast: true

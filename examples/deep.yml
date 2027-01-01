@@ -1,0 +1,15 @@
+name: 岩层之下
+category: 挖掘
+rarity: rare
+colors: ["#FF9281", "#FFCE78"]
+effect: gradient
+icon: minecraft:diamond
+description: 累计挖掘 100 个石头后，再取得「钻石！」进度。
+mode: ALL
+advancementLast: true
+conditions:
+  - type: BLOCKS_MINED
+    id: minecraft:stone
+    target: 100
+  - type: ADVANCEMENT
+    id: minecraft:story/mine_diamond

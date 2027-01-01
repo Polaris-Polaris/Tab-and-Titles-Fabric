@@ -1,0 +1,11 @@
+name: 庆典来宾
+rarity: rare
+category: 活动
+icon: minecraft:firework_rocket
+visibility: mystery
+description: 参与庆典后获得，有效期七天
+durationSeconds: 604800
+first: false
+conditions:
+  - type: EVENT
+    id: festival

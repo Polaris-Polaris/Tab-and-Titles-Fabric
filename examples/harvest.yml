@@ -1,0 +1,11 @@
+name: 金麦满仓
+category: 农业
+rarity: rare
+icon: minecraft:wheat
+description: 亲手收获 64 株成熟小麦
+visibility: name
+effect: shine
+conditions:
+  - type: HARVEST
+    id: minecraft:wheat
+    target: 64

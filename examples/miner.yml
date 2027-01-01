@@ -1,0 +1,19 @@
+name: 掘地者
+rarity: rare
+icon: minecraft:wooden_pickaxe
+category: 挖掘
+description: 累计破坏 100 个方块
+conditions:
+  - type: BLOCKS_MINED
+    target: 100
+
+levels:
+  source: "BLOCKS_MINED:*"
+  notify: true
+  progressBar: true
+  tiers:
+    - {at: 0, icon: "minecraft:wooden_pickaxe"}
+    - {at: 5000, icon: "minecraft:stone_pickaxe"}
+    - {at: 20000, icon: "minecraft:iron_pickaxe"}
+    - {at: 50000, icon: "minecraft:diamond_pickaxe"}
+    - {at: 250000, icon: "minecraft:netherite_pickaxe"}

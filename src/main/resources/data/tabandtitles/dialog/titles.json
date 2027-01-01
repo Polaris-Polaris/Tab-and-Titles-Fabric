@@ -1,0 +1,6 @@
+{
+  "type":"minecraft:notice",
+  "title":"TAB & Titles",
+  "body":{"type":"minecraft:plain_message","contents":"查看进度、收藏和佩戴称号"},
+  "action":{"label":"打开称号菜单","action":{"type":"run_command","command":"/tt"}}
+}

@@ -1,0 +1,22 @@
+{
+  "ttclient.title": "显示设置",
+  "ttclient.unsupported": "此服务器未提供 TAB & Titles 显示设置",
+  "ttclient.loading": "正在读取服务器设置…",
+  "ttclient.timeout": "未收到服务器回复，请重新打开",
+  "ttclient.header": "TAB 页眉",
+  "ttclient.footer": "TAB 页脚",
+  "ttclient.tab": "TAB 称号",
+  "ttclient.head": "头顶称号",
+  "ttclient.actionbar": "快捷栏进度",
+  "ttclient.bossbar": "顶部进度",
+  "ttclient.notices": "解锁提示",
+  "ttclient.on": "显示",
+  "ttclient.off": "隐藏",
+  "ttclient.locked": "锁定 · %s",
+  "ttclient.disabled": "未启用",
+  "ttclient.reset": "恢复默认",
+  "ttclient.menu": "称号菜单",
+  "ttclient.done": "完成",
+  "ttclient.hint": "仅影响你的视角，修改后自动保存",
+  "key.tabandtitles_client.settings": "TAB & Titles · 显示设置"
+}
