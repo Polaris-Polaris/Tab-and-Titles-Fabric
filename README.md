@@ -8,6 +8,34 @@
 
 Mine 100 blocks to earn **Miner**. Keep digging and the wooden pickaxe in your title menu turns to stone, iron, diamond and finally netherite. That’s one of the examples below. You choose what counts, when a title unlocks and how it appears in TAB, chat and above a player’s head.
 
+## Screenshots
+
+These screenshots show Beta 5 on a Fabric 26.3 demo server. New servers start with an empty title menu.
+
+**Player list**
+
+4 players and 2 Carpet bots, with titles, health, ping, TPS and MSPT.
+
+![Player list](docs/screenshots/player-list.png)
+
+**Title collection**
+
+Browse titles in a double chest. This server uses pink glass panes to fill empty slots.
+
+![Title collection](docs/screenshots/menu.png)
+
+**Display settings**
+
+The server owner locked the TAB header. Players can still change the other six settings.
+
+![Display settings](docs/screenshots/settings.png)
+
+**Title progress**
+
+Master Miner at 6,420 of 10,000 blocks. This server enabled both the boss bar and the action bar.
+
+![Title progress](docs/screenshots/progress.png)
+
 ## Download and install
 
 **Players** can join with vanilla Minecraft. Open `/tt` to equip a title or `/tt settings` to change what you see.
@@ -39,11 +67,6 @@ For a two-step challenge, [deep.yml](examples/en/deep.yml) requires 100 stone fi
 | `/tt track miner` | Track an eligible title. Enable the progress channels on the server first. |
 | `/tt settings tab off` | Hide titles in your own TAB view. Use `/tt settings reset` to clear editable preferences. |
 | `/tt rank` | Open the visual leaderboard when enabled. |
-
-The optional client uses the same server-side preferences. Screenshots show a test goal with both progress channels enabled.
-
-![Display options and server locks](docs/gpt-settings.png)
-![Private BossBar and ActionBar](docs/gpt-bars.png)
 
 ## Administration
 

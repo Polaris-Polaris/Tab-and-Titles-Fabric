@@ -8,6 +8,36 @@ Minecraft Java 26.3 · Fabric · GPL-3.0-only
 
 挖够 100 个方块，就能拿到「掘地者」。继续挖到 5000 个，菜单里的木镐会变成石镐。这是仓库里的[一个例子](examples/miner.yml)，服主可以自己改名字、图标和解锁条件。
 
+## 游戏截图
+
+以下为 Beta 5 英文演示服实机截图。称号和布局均为示例，新服默认没有称号。
+
+**玩家列表**
+
+4 名玩家和 2 个 Carpet 假人分开计数。玩家名旁显示称号、血量和延迟，底部显示 TPS 和 MSPT。
+
+![玩家列表](docs/screenshots/player-list.png)
+
+**称号箱子**
+
+示例服选了分类大箱子，空位用粉色玻璃板填充。
+
+![称号箱子](docs/screenshots/menu.png)
+
+**显示设置**
+
+服主锁定了 TAB 页眉，玩家仍可调整其余六项。
+
+![显示设置](docs/screenshots/settings.png)
+
+**称号进度**
+
+资深矿工的目标是挖掘 10,000 个方块，目前完成 6,420 个。示例服同时开启了顶部和快捷栏进度条。
+
+![称号进度](docs/screenshots/progress.png)
+
+[中文设置界面](docs/gpt-settings.png) · [中文进度条](docs/gpt-bars.png)
+
 ## 玩家怎么用
 
 服务器装好以后，原版玩家也能用。输入 `/tt` 打开称号箱子，左键佩戴，右键收藏。按 G 会先进入原版快捷操作页。
@@ -53,13 +83,6 @@ conditions:
 想先看看戴上是什么样，可以用 `/tt give 玩家名 miner` 直接发给自己。这里的 `miner` 取自文件名，发放后尽量别改名。
 
 想把累计数量和进度放在同一个称号里，可以参考[岩层之下](examples/deep.yml)。玩家要先挖 100 个石头，再拿到钻石进度。用 `broken.yml` 或 `redstone.yml` 时，记得一起放入 [legendary.yml](examples/rarities/legendary.yml)。
-
-## 游戏截图
-
-以下截图来自 26.3 测试服，使用临时追踪目标演示服主锁定和双进度条。两条进度默认关闭。
-
-![个人显示和服主锁定](docs/gpt-settings.png)
-![同一目标的顶部和快捷栏进度](docs/gpt-bars.png)
 
 ## 配置索引
 
