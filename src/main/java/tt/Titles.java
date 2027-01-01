@@ -113,6 +113,7 @@ public final class Titles implements DedicatedServerModInitializer {
         config=next;
         display=prepared;
         compat.clear();
+        compat.report(next);
         sortDirty=true;
         checks.clear();
         previous.clear();
@@ -151,9 +152,13 @@ public final class Titles implements DedicatedServerModInitializer {
     private final Map<UUID,ClientboundTabListPacket> headers=new HashMap<>();
 
     public ClientboundTabListPacket combine(ServerPlayer p,ClientboundTabListPacket incoming) {
-        if (!config.mergeHud || !server.isSameThread()) return incoming;
+        if (!server.isSameThread()) return incoming;
         var ownHud=headers.get(p.getUUID());
-        if (incoming != ownHud) external.put(p.getUUID(),incoming);
+        if (incoming != ownHud) {
+            compat.observeHeader(config);
+            external.put(p.getUUID(),incoming);
+        }
+        if (!config.mergeHud) return incoming;
         var other = external.get(p.getUUID());
         if (ownHud == null || other == null) return incoming;
         return new ClientboundTabListPacket(join(ownHud.header(),other.header()),join(ownHud.footer(),other.footer()));
@@ -174,6 +179,7 @@ public final class Titles implements DedicatedServerModInitializer {
                 config = Config.load();
                 display = new Display(this,config);
                 store = new Store(s.getWorldPath(LevelResource.ROOT).resolve("tabandtitles.db"));
+                compat.report(config);
                 active = this;
                 LOG.info("Loaded {} titles",config.titles.size());
             } catch (Exception e) { LOG.error("TAB & Titles disabled",e); }

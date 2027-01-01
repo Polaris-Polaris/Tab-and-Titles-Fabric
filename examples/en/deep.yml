@@ -1,0 +1,15 @@
+name: Below the Surface
+category: Mining
+rarity: rare
+colors: ["#FF9281", "#FFCE78"]
+effect: gradient
+icon: minecraft:diamond
+description: Mine 100 stone blocks, then earn the Diamonds! advancement.
+mode: ALL
+advancementLast: true
+conditions:
+  - type: BLOCKS_MINED
+    id: minecraft:stone
+    target: 100
+  - type: ADVANCEMENT
+    id: minecraft:story/mine_diamond

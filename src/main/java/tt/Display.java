@@ -12,6 +12,7 @@ final class Display {
     private final Titles mod;
     private final Config cfg;
     private final Map<String,Component> animations = new HashMap<>();
+    private final Map<Component,Component> prefixes = new IdentityHashMap<>();
     private final Map<List<String>,int[]> palettes = new IdentityHashMap<>();
     private final Map<String,Template> templates = new HashMap<>();
     private final int good, warn, bad, publicTitles;
@@ -51,28 +52,32 @@ final class Display {
         boolean first = owner!=null && owner.player().equals(player.getUUID());
         if (lastTick!=mod.ticks) {
             animations.clear();
+            prefixes.clear();
             lastTick=mod.ticks;
         }
-        return animations.computeIfAbsent(title.id+(first?":first":"")+(level==null?"":":"+level.at),key -> {
-            Config.Rank rank = cfg.rarities.get(title.rarity);
-            String effect = rank.effect()==null ? cfg.titleEffect : rank.effect();
-            if (!title.effect.isEmpty()) effect=title.effect;
-            int interval = title.animationInterval>0 ? title.animationInterval : Objects.requireNonNullElse(rank.interval(),0);
-            String mark = Objects.requireNonNullElse(title.firstMark,cfg.firstMark);
-            boolean glow = first && Objects.requireNonNullElse(title.firstGlow,cfg.firstGlow);
-            var colors=title.colors.isEmpty()?rank.colors():title.colors;
-            String name=title.name;
-            if (level!=null) {
-                if (title.original!=null) {
-                    effect="gradient";
-                    colors=legacyColors(LegacyTitles.render(cfg,player,title));
-                }
-                if (!level.name.isEmpty()) name=level.name;
-                if (!level.colors.isEmpty()) colors=level.colors;
-                if (!level.effect.isEmpty()) effect=level.effect;
+        String cacheKey=level==null && !first ? title.id : title.id+(first?":first":"")+(level==null?"":":"+level.at);
+        Component cached=animations.get(cacheKey);
+        if(cached!=null)return cached;
+        Config.Rank rank = cfg.rarities.get(title.rarity);
+        String effect = rank.effect()==null ? cfg.titleEffect : rank.effect();
+        if (!title.effect.isEmpty()) effect=title.effect;
+        int interval = title.animationInterval>0 ? title.animationInterval : Objects.requireNonNullElse(rank.interval(),0);
+        String mark = Objects.requireNonNullElse(title.firstMark,cfg.firstMark);
+        boolean glow = first && Objects.requireNonNullElse(title.firstGlow,cfg.firstGlow);
+        var colors=title.colors.isEmpty()?rank.colors():title.colors;
+        String name=title.name;
+        if (level!=null) {
+            if (title.original!=null) {
+                effect="gradient";
+                colors=legacyColors(LegacyTitles.render(cfg,player,title));
             }
-            return animate((first?mark:"")+name,colors,effect,frame(interval),glow);
-        });
+            if (!level.name.isEmpty()) name=level.name;
+            if (!level.colors.isEmpty()) colors=level.colors;
+            if (!level.effect.isEmpty()) effect=level.effect;
+        }
+        Component rendered=animate((first?mark:"")+name,colors,effect,frame(interval),glow);
+        animations.put(cacheKey,rendered);
+        return rendered;
     }
 
     private static final String[] LEGACY={"#000000","#0000AA","#00AA00","#00AAAA","#AA0000","#AA00AA","#FFAA00","#AAAAAA",
@@ -133,17 +138,16 @@ final class Display {
             case "chat" -> title.chatFormat;
             default -> title.headFormat;
         };
-        if(format==null)return prefix(p,channel.equals("tab"));
+        if(format==null)return prefix(p,channel.equals("tab"),title);
         return format.isEmpty()?Component.empty():template(format,null,label(p,title));
     }
-    Component prefix(ServerPlayer player) {return prefix(player,false);}
-    private Component prefix(ServerPlayer player,boolean tab) {
+    Component prefix(ServerPlayer player) {return prefix(player,false,mod.worn(player));}
+    private Component prefix(ServerPlayer player,boolean tab,Config.Title title) {
         if (Titles.bot(player)) {
             var bot=cfg.titles.get("bot");
             if(bot!=null && bot.original!=null)return cfg.legacy.prefix(cfg,player,bot,tab);
             return Component.literal(cfg.bot);
         }
-        var title=mod.worn(player);
         if (title==null) return Component.empty();
         if (title.original!=null) {
             if (title.levels==null) return cfg.legacy.prefix(cfg,player,title,tab);
@@ -151,7 +155,14 @@ final class Display {
             return tt.legacy.Text.of(tab?color+"[":cfg.legacy.prefix.replace("&f",color))
                 .append(label(player,title)).append(tt.legacy.Text.of(tab?color+"] ":cfg.legacy.suffix.replace("&f",color)));
         }
-        return template(cfg.prefixFormat,null,label(player,title));
+        // A non-legacy prefix only depends on its rendered label and the current config.
+        // Share it across TAB and nameplates until the label cache rolls over.
+        Component rendered=label(player,title);
+        Component cached=prefixes.get(rendered);
+        if(cached!=null)return cached;
+        Component result=template(cfg.prefixFormat,null,rendered);
+        prefixes.put(rendered,result);
+        return result;
     }
 
     private record Part(String key,Component literal,Integer color) {}

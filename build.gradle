@@ -2,7 +2,7 @@ plugins {
     id 'net.fabricmc.fabric-loom' version '1.17.21'
 }
 def mcVersion = '26.3'
-def modVersion = '1.0.0-beta.3'
+def modVersion = '1.0.0-beta.5'
 version = "${modVersion}+mc${mcVersion}"
 def migration = providers.gradleProperty('migration').isPresent()
 group = 'tabandtitles'
@@ -81,7 +81,27 @@ jar {
     from sourceSets.companion.output
     duplicatesStrategy = DuplicatesStrategy.FAIL
 }
+// Keep the full-resolution artwork in docs. Ship only the launcher thumbnail.
+def iconDir = layout.buildDirectory.dir('generated/modIcon')
+def modIcon = tasks.register('modIcon') {
+    inputs.file('docs/tt.png')
+    outputs.dir(iconDir)
+    doLast {
+        def source = javax.imageio.ImageIO.read(inputs.files.singleFile)
+        def icon = new java.awt.image.BufferedImage(128,128,java.awt.image.BufferedImage.TYPE_INT_ARGB)
+        def graphics = icon.createGraphics()
+        try {
+            graphics.drawImage(source.getScaledInstance(128,128,java.awt.Image.SCALE_AREA_AVERAGING),0,0,null)
+        } finally {
+            graphics.dispose()
+        }
+        def target = iconDir.get().file('assets/tabandtitles/icon.png').asFile
+        target.parentFile.mkdirs()
+        javax.imageio.ImageIO.write(icon,'png',target)
+    }
+}
 processResources {
+    from(modIcon)
     def versions = [release: project.version.toString(), minecraft: mcVersion]
     inputs.properties(versions)
     filesMatching('fabric.mod.json') { expand(versions) }

@@ -17,7 +17,15 @@ public final class Companion implements ClientModInitializer {
     public void onInitializeClient(){
         DisplayWire.register();
         var key=KeyMappingHelper.registerKeyMapping(new KeyMapping("key.tabandtitles_client.settings",
-            'K',KeyMapping.Category.MULTIPLAYER));
+            com.mojang.blaze3d.platform.InputConstants.KEY_K,KeyMapping.Category.MULTIPLAYER));
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STARTED.register(client->{
+            if(key.isUnbound())return;
+            for(var other:client.options.keyMappings){
+                if(other!=key && key.same(other))
+                    org.slf4j.LoggerFactory.getLogger("TAB & Titles").warn(
+                        "设置快捷键冲突 / Key conflict with {}. Controls > Multiplayer or /tt settings",other.getName());
+            }
+        });
         ClientPlayNetworking.registerGlobalReceiver(State.TYPE,(state,ctx)->{
             if(ctx.client().gui.screen() instanceof Settings screen)screen.accept(state);
         });

@@ -271,6 +271,22 @@ public final class ConfigChecks {
     }
 
     public static void main(String[] args) throws Exception {
+        var diagnostic=new Config();
+        var common=Set.of("carpet","lithium","ferritecore","c2me","voicechat","luckperms");
+        check(Compatibility.warnings(diagnostic,common,false,false).isEmpty());
+        check(Compatibility.warnings(diagnostic,Set.of("styledchat"),true,false).size()==1);
+        diagnostic.styledChatOwnsMessages=true;
+        check(Compatibility.warnings(diagnostic,Set.of("styledchat"),true,false).isEmpty());
+        check(Compatibility.warnings(diagnostic,Set.of("styledchat"),false,false).size()==1);
+        diagnostic.messages=false;
+        diagnostic.features.permissions.enabled=true;
+        check(Compatibility.warnings(diagnostic,Set.of(),false,false).getFirst().contains("LuckPerms"));
+        check(Compatibility.warnings(diagnostic,common,false,true).isEmpty());
+        diagnostic.mergeHud=false;
+        check(Compatibility.warnings(diagnostic,common,false,true).size()==1);
+        check(Compatibility.warnings(diagnostic,Set.of("tab","luckperms"),false,true).size()==2);
+        diagnostic.showTab=false;
+        check(Compatibility.warnings(diagnostic,Set.of("tab","luckperms"),false,true).isEmpty());
         var dir=Files.createTempDirectory(Path.of("build"),"tt-test-").toAbsolutePath();
         Config.load(dir);
         Files.writeString(dir.resolve("config.yml"),"""

@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.0-beta.5
+
+- Report detected integration versions and effective formatting, permissions and header policy at startup, reload and in `/tt debug`.
+- Warn about competing player list or chat formatters, missing optional dependencies and unmerged external headers. No configuration is rewritten.
+- Report conflicting client key assignments in the startup log. Use Controls → Multiplayer to remap the settings key or run `/tt settings`.
+
+## 1.0.0-beta.4 (internal build, included in Beta 5)
+
+- Fix the default settings shortcut for Minecraft 26.3. A new profile gets K. Existing key bindings are preserved, including Page Up from Beta 3. Change the binding under Controls → Multiplayer if needed.
+- Reuse rendered title prefixes within the same server tick. Custom channel formats and legacy prefixes keep their own rendering.
+- Package a 128 × 128 launcher icon from the full-resolution artwork in docs.
+
 ## 1.0.0-beta.3
 
 - Ship one Fabric JAR for dedicated servers and optional client settings. The server mixins only load on dedicated servers.

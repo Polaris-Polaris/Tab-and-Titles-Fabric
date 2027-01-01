@@ -2,26 +2,33 @@
 
 # TAB & Titles
 
-[English](README.md) · **简体中文** · [下载 Beta 3](https://github.com/Polaris-Polaris/Tab-and-Titles-Fabric/releases/tag/v1.0.0-beta.3) · [更新记录](CHANGELOG.md) · [测试报告](docs/testing.md)
+[English](README.md) · **简体中文** · [下载 Beta 5](https://github.com/Polaris-Polaris/Tab-and-Titles-Fabric/releases/tag/v1.0.0-beta.5) · [更新记录](CHANGELOG.md) · [测试报告](docs/testing.md)
 
-**1.0.0-beta.3 · Fabric 26.3 · GPL-3.0-only**
+Minecraft Java 26.3 · Fabric · GPL-3.0-only
 
-给服务器配置 TAB 页眉、页脚和称号。玩家可以通过累计统计和原版进度收集称号，在箱子菜单里佩戴、收藏或追踪。原版玩家可以直接加入。
+挖够 100 个方块，就能拿到「掘地者」。继续挖到 5000 个，菜单里的木镐会变成石镐。这是仓库里的[一个例子](examples/miner.yml)，服主可以自己改名字、图标和解锁条件。
 
-项目由 Polaris-Polaris 设计和维护，代码、文档与图标使用 AI 辅助生成。
+## 玩家怎么用
 
-**支持作者** · [爱发电](https://ifdian.net/a/polaris_)。每次进入安装本模组的服务器时，真人玩家会收到一条聊天提示。点击「永久关闭」或输入 `/tt sponsor off` 可对自己永久关闭，`/tt sponsor on` 可恢复。偏好随该服玩家档案保存，无需 OP 或客户端模组。
+服务器装好以后，原版玩家也能用。输入 `/tt` 打开称号箱子，左键佩戴，右键收藏。按 G 会先进入原版快捷操作页。
 
-## 五分钟上手
+- 想把普通称号和隐藏称号分开看，输入 `/tt layout split`。
+- 想隐藏自己 TAB 列表里的称号，输入 `/tt settings tab off`。别人看到的内容不变。
+- 想改回默认设置，输入 `/tt settings reset`。服主锁定的选项不会跟着改。
 
-1. 前往[发行页面](https://github.com/Polaris-Polaris/Tab-and-Titles-Fabric/releases/tag/v1.0.0-beta.3)，展开 **Assets**。下载唯一的通用 JAR。关闭游戏或服务器，移除该实例中旧的 TAB & Titles 文件，包括旧版独立客户端 JAR。保留配置和存档。源码 ZIP 不能放进 mods。
-2. 使用 Java 25、Minecraft 26.3、Fabric Loader ≥ 0.19.5 和匹配 26.3 的 Fabric API。只把 `Tab-and-Titles-fabric-26.3-1.0.0-beta.3.jar` 放进服务端 `mods/`，启动一次。带 `-migration` 的包仅用于旧 SQLite 数据迁移。
-3. 需要图形设置的玩家可以在自己的 26.3 Fabric 实例安装 Fabric API 和 `Tab-and-Titles-fabric-26.3-1.0.0-beta.3.jar`，按 **K** 打开。原版玩家用 `/tt settings`。按 **G** 进入原版快捷操作页，`/tt` 直接打开称号箱子。
-4. 新服没有预设称号或稀有度。按下面两步创建文件，使用 UTF-8 编码。已有同名文件时请沿用原定义或换一个 ID，避免覆盖。
+`/tt settings` 可以在聊天栏里直接点。喜欢用图形界面的话，在自己的 Fabric 客户端也装一份同样的 JAR 和 Fabric API。**Beta 3 默认按 Page Up，Beta 5新装默认按 K。** 升级后沿用之前的按键，去「选项 → 控制 → 按键绑定 → 多人游戏」里看一下就知道了。
+
+## 服主怎么装
+
+1. 准备好 Java 25、Fabric Loader 0.19.5 或更新版，以及适配 26.3 的 Fabric API。
+2. 停服后，把[发行页](https://github.com/Polaris-Polaris/Tab-and-Titles-Fabric/releases) **Assets** 里的通用 `.jar` 放进服务端 `mods/`。同一个实例里只留一份 TAB & Titles。旧服先看[升级与回滚](#升级与回滚)。
+3. 开服一次，找到 `config/tabandtitles/`。新服的称号菜单是空的，添加称号后才会显示。
 
 ### 创建第一个称号
 
-先建 [rarities/rare.yml](examples/rarities/rare.yml)，完整路径为 `config/tabandtitles/rarities/rare.yml`。
+下面两个文件都用 UTF-8 保存。已有同名文件的话，先看看里面写了什么，别直接覆盖。
+
+先在 `config/tabandtitles/rarities/rare.yml` 里定义稀有度。文件名里的 `rare` 就是下一步要用的 ID。
 
 ```yaml
 name: 稀有
@@ -30,7 +37,7 @@ colors: ["#5BBEE3"]
 broadcast: false
 ```
 
-再建 `config/tabandtitles/titles/miner.yml`。下例是 [阶梯图标示例](examples/miner.yml) 的精简版。
+再把下面这段保存到 `config/tabandtitles/titles/miner.yml`。这里先用木镐，想让图标随挖掘数量升级，可以直接用[完整版 miner.yml](examples/miner.yml)。
 
 ```yaml
 name: 掘地者
@@ -41,9 +48,11 @@ conditions:
     target: 100
 ```
 
-OP 先运行 `/tt validate`，通过后再运行 `/tt reload`。打开 `/tt` 查看「掘地者」。累计挖掘 100 个方块即可达标。需要手动验证时执行 `/tt give 玩家名 miner`。文件名决定称号 ID，使用后请保持稳定。
+用 OP 账号输入 `/tt validate`，检查通过后再输入 `/tt reload`。打开 `/tt`，应该能看到「掘地者」。挖够 100 个方块就能解锁。
 
-[岩层之下](examples/deep.yml) 演示先挖 100 个石头再取得钻石进度。首次启用 `broken.yml` 和 `redstone.yml` 前还需配置 [legendary.yml](examples/rarities/legendary.yml)。只有主动复制到服务器的示例才会生效。
+想先看看戴上是什么样，可以用 `/tt give 玩家名 miner` 直接发给自己。这里的 `miner` 取自文件名，发放后尽量别改名。
+
+想把累计数量和进度放在同一个称号里，可以参考[岩层之下](examples/deep.yml)。玩家要先挖 100 个石头，再拿到钻石进度。用 `broken.yml` 或 `redstone.yml` 时，记得一起放入 [legendary.yml](examples/rarities/legendary.yml)。
 
 ## 游戏截图
 
@@ -58,9 +67,9 @@ OP 先运行 `/tt validate`，通过后再运行 `/tt reload`。打开 `/tt` 查
 
 ### 个人显示设置
 
-服务端只放 `Tab-and-Titles-fabric-26.3-1.0.0-beta.3.jar` 和依赖。原版玩家可以用 `/tt settings` 查看和点击设置。玩家想用图形界面，可在自己的 Fabric 26.3 客户端安装 Fabric API 及 `Tab-and-Titles-fabric-26.3-1.0.0-beta.3.jar`，按 **K** 打开，在按键设置的多人游戏分类里改键。客户端只提供设置界面，单人世界不会启动称号服务。客户端不接管原版 G。不支持该协议的服务器会收到零条设置请求，按 K 仅显示本地提示。
+比如你关掉了头顶称号，其他玩家照样能看见你戴的称号。服务器按玩家 UUID 保存这份设置，换电脑也不用重设。
 
-每人只修改自己看到的内容。偏好跟随当前世界中的 UUID 保存，换电脑或移除客户端依然有效。不影响佩戴、解锁条件、统计、其他玩家看到的称号或聊天前缀。
+客户端只提供设置界面。单人世界不会启动称号系统，连到不支持的服务器时，按快捷键只会在本地显示提示。
 
 | 项目标识 | 作用 | 生效前提 |
 | --- | --- | --- |
@@ -221,6 +230,15 @@ features:
 - **LuckPerms 5.5.85** 可在 TAB 行使用 `%lp_group%`、`%lp_prefix%`、`%lp_suffix%`。例如 `row: "%lp_prefix%%title%%display_name%%lp_suffix%"`。读取在线用户缓存，支持常用 & 颜色码，未安装或无缓存时输出空白。不授予或更改任何权限。
 - `%display_name%` 读取游戏显示名，适合通过游戏显示名提供昵称的模组。`%player%` 仍显示原名。旧 SAOTitle 继续用配置迁移，不建议同时启用两个 TAB 实现。
 
+### 兼容性诊断（Beta 5）
+
+服务端启动、执行 `/tt reload` 或管理员查看 `/tt debug` 时，会列出检测到的常用模组版本和实际生效的配置。检测到模组只说明它已加载。提示不会修改配置。
+
+- `formatter=TT` 表示 TT 仍处理消息。若同时运行 Styled Chat，请按上文配置模板和交接选项。缺少必要依赖时会提示回退。
+- `permissions=vanilla` 表示使用原版权限。要启用权限节点，需安装 LuckPerms 并设置 `features.permissions.enabled: true`。
+- `externalHeader=true` 表示收到过其他来源的 TAB 页眉页脚。内容交替覆盖时可用 `mergeHud: true`。若另一个模组负责整个玩家列表，可用 `showTab: false`。
+- 客户端启动日志出现 `Key conflict` 时，在按键设置的多人游戏分类中改键，或直接用 `/tt settings`。
+
 ### 箱子与语言
 
 保留原版 G 快捷操作页。输入 `/tt` 直接打开菜单。新装默认为单箱，已有存档自动读取新增字段的默认值。
@@ -290,7 +308,7 @@ headFormat: ''
 
 ## 升级与回滚
 
-从 0.9.0-alpha 或 Beta 2 升级至 1.0.0-beta.3 时，保持 Minecraft 26.3。正常停服后备份世界和 `config/tabandtitles`，只替换服务端 Mod，保留原有配置和世界中的 `tabandtitles.json`。开服后用 `/tt validate` 检查称号。这些版本沿用 v1 显示协议，旧版可选客户端可以继续使用。玩家也可以卸载客户端模组，改用 `/tt settings`。
+从 0.9.0-alpha、Beta 2 或 Beta 3 升级至 Beta 5 时，保持 Minecraft 26.3。正常停服后备份世界和 `config/tabandtitles`，只替换服务端 Mod，保留原有配置和世界中的 `tabandtitles.json`。开服后用 `/tt validate` 检查称号。这些版本沿用 v1 显示协议，旧版可选客户端可以继续使用。玩家也可以卸载客户端模组，改用 `/tt settings`。
 
 升级 Minecraft 时，请选择适配目标游戏版本的服务端 Mod、Fabric Loader 和 Fabric API。使用可选客户端的玩家也需要匹配游戏版本的客户端包。请先在世界副本上测试。
 
@@ -305,7 +323,7 @@ headFormat: ''
 ## 常见问题
 
 - **菜单为空或校验失败**。检查两个 YAML 的目录、缩进和稀有度 ID。`rare` 必须对应 `rarities/rare.yml` 或主配置中的同名定义。
-- **K 没反应**。先试 `/tt settings`，再检查客户端模组和按键冲突。只安装服务端时使用命令。
+- **按 K 没反应？** Beta 3 先试 Page Up。只在服务端装了模组的话，用 `/tt settings`。
 - **按钮灰色**。请服主用 `/tt policy` 查看锁定与功能总开关，再核对权限。服主解除强制显示后会恢复玩家原来的偏好。
 - **进度条没出现**。检查对应的 `mode`，选择未解锁的可追踪称号并运行 `/tt track miner`。`changes` 只在进度变化时提示。
 - **换游戏版本后不能加载**。本版两端均限定 Minecraft 26.3。升级游戏前请另找已适配目标版本的构建。
@@ -386,3 +404,9 @@ mode 可为 ALL、ANY、COUNT，最后一种配合 count 数量。嵌套条件�
 - showBots 显示假人，countBots 将假人计入 %online%，botNotices 打开假人进退服提示，mergeHud 合并 Carpet 等外部头尾。原版队伍成员保留原队伍前缀。
 - messages 总开关下的 chat、joins、leaves、deaths 分别控制聊天名字、进入、离开、死亡。%message% 表示原版消息，在 chatName 里代表发送者名称。保留聊天签名。prefixFormat 中 %label% 为称号文字。headFormat 仅控制玩家头顶名字前面的部分。
 - unlockText、firstText 支持 %player% 和 %label%。普通解锁通知服从称号或稀有度的 broadcast，首获公告由 firstAnnounce 控制。批量达到 summaryThreshold 时合并普通通知。
+
+## 关于项目
+
+项目由 Polaris-Polaris 设计和维护，代码、文档与图标使用 AI 辅助生成。
+
+如果这个模组帮到了你，可以在[爱发电](https://ifdian.net/a/polaris_)支持我。每次进服会收到一条赞助提示。点「永久关闭」或输入 `/tt sponsor off`，以后在这个服就不会再收到。想恢复时输入 `/tt sponsor on`，不用找 OP。

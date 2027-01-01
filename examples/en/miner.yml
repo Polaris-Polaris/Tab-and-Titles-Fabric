@@ -1,0 +1,19 @@
+name: Miner
+rarity: rare
+icon: minecraft:wooden_pickaxe
+category: Mining
+description: Mine 100 blocks.
+conditions:
+  - type: BLOCKS_MINED
+    target: 100
+
+levels:
+  source: "BLOCKS_MINED:*"
+  notify: true
+  progressBar: true
+  tiers:
+    - {at: 0, icon: "minecraft:wooden_pickaxe"}
+    - {at: 5000, icon: "minecraft:stone_pickaxe"}
+    - {at: 20000, icon: "minecraft:iron_pickaxe"}
+    - {at: 50000, icon: "minecraft:diamond_pickaxe"}
+    - {at: 250000, icon: "minecraft:netherite_pickaxe"}
