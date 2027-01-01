@@ -2,19 +2,21 @@
 
 # TAB & Titles
 
-[English](README.md) · **简体中文** · [下载 Beta 2](https://github.com/Polaris-Polaris/Tab-and-Titles-Fabric/releases/tag/v1.0.0-beta.2) · [更新记录](CHANGELOG.md) · [测试报告](docs/testing.md)
+[English](README.md) · **简体中文** · [下载 Beta 3](https://github.com/Polaris-Polaris/Tab-and-Titles-Fabric/releases/tag/v1.0.0-beta.3) · [更新记录](CHANGELOG.md) · [测试报告](docs/testing.md)
 
-**1.0.0-beta.2 · Fabric 26.3 · GPL-3.0-only**
+**1.0.0-beta.3 · Fabric 26.3 · GPL-3.0-only**
 
 给服务器配置 TAB 页眉、页脚和称号。玩家可以通过累计统计和原版进度收集称号，在箱子菜单里佩戴、收藏或追踪。原版玩家可以直接加入。
+
+项目由 Polaris-Polaris 设计和维护，代码、文档与图标使用 AI 辅助生成。
 
 **支持作者** · [爱发电](https://ifdian.net/a/polaris_)。每次进入安装本模组的服务器时，真人玩家会收到一条聊天提示。点击「永久关闭」或输入 `/tt sponsor off` 可对自己永久关闭，`/tt sponsor on` 可恢复。偏好随该服玩家档案保存，无需 OP 或客户端模组。
 
 ## 五分钟上手
 
-1. 前往[发行页面](https://github.com/Polaris-Polaris/Tab-and-Titles-Fabric/releases/tag/v1.0.0-beta.2)，展开 **Assets**。下载服务端 JAR，或解压安装包后使用 `server/mods` 里的文件。`client/mods` 只供玩家选装。源码 ZIP 不能放进 mods。
-2. 使用 Java 25、Minecraft 26.3、Fabric Loader ≥ 0.19.5 和匹配 26.3 的 Fabric API。只把 `Tab-and-Titles-fabric-26.3-1.0.0-beta.2.jar` 放进服务端 `mods/`，启动一次。带 `-migration` 的包仅用于旧 SQLite 数据迁移。
-3. 需要图形设置的玩家可以在自己的 26.3 Fabric 实例安装 Fabric API 和 `Tab-and-Titles-Client-fabric-26.3-1.0.0-beta.2.jar`，按 **K** 打开。原版玩家用 `/tt settings`。按 **G** 进入原版快捷操作页，`/tt` 直接打开称号箱子。
+1. 前往[发行页面](https://github.com/Polaris-Polaris/Tab-and-Titles-Fabric/releases/tag/v1.0.0-beta.3)，展开 **Assets**。下载唯一的通用 JAR。关闭游戏或服务器，移除该实例中旧的 TAB & Titles 文件，包括旧版独立客户端 JAR。保留配置和存档。源码 ZIP 不能放进 mods。
+2. 使用 Java 25、Minecraft 26.3、Fabric Loader ≥ 0.19.5 和匹配 26.3 的 Fabric API。只把 `Tab-and-Titles-fabric-26.3-1.0.0-beta.3.jar` 放进服务端 `mods/`，启动一次。带 `-migration` 的包仅用于旧 SQLite 数据迁移。
+3. 需要图形设置的玩家可以在自己的 26.3 Fabric 实例安装 Fabric API 和 `Tab-and-Titles-fabric-26.3-1.0.0-beta.3.jar`，按 **K** 打开。原版玩家用 `/tt settings`。按 **G** 进入原版快捷操作页，`/tt` 直接打开称号箱子。
 4. 新服没有预设称号或稀有度。按下面两步创建文件，使用 UTF-8 编码。已有同名文件时请沿用原定义或换一个 ID，避免覆盖。
 
 ### 创建第一个称号
@@ -56,7 +58,7 @@ OP 先运行 `/tt validate`，通过后再运行 `/tt reload`。打开 `/tt` 查
 
 ### 个人显示设置
 
-服务端只放 `Tab-and-Titles-fabric-26.3-1.0.0-beta.2.jar` 和依赖。原版玩家可以用 `/tt settings` 查看和点击设置。玩家想用图形界面，可在自己的 Fabric 26.3 客户端安装 Fabric API 及 `Tab-and-Titles-Client-fabric-26.3-1.0.0-beta.2.jar`，按 **K** 打开，在按键设置的多人游戏分类里改键。客户端不接管原版 G。不支持该协议的服务器会收到零条设置请求，按 K 仅显示本地提示。
+服务端只放 `Tab-and-Titles-fabric-26.3-1.0.0-beta.3.jar` 和依赖。原版玩家可以用 `/tt settings` 查看和点击设置。玩家想用图形界面，可在自己的 Fabric 26.3 客户端安装 Fabric API 及 `Tab-and-Titles-fabric-26.3-1.0.0-beta.3.jar`，按 **K** 打开，在按键设置的多人游戏分类里改键。客户端只提供设置界面，单人世界不会启动称号服务。客户端不接管原版 G。不支持该协议的服务器会收到零条设置请求，按 K 仅显示本地提示。
 
 每人只修改自己看到的内容。偏好跟随当前世界中的 UUID 保存，换电脑或移除客户端依然有效。不影响佩戴、解锁条件、统计、其他玩家看到的称号或聊天前缀。
 
@@ -288,7 +290,7 @@ headFormat: ''
 
 ## 升级与回滚
 
-从 0.9.0-alpha 升级至 1.0.0-beta.2 时，保持 Minecraft 26.3。正常停服后备份世界和 `config/tabandtitles`，只替换服务端 Mod，保留原有配置和世界中的 `tabandtitles.json`。开服后用 `/tt validate` 检查称号。两版沿用 v1 显示协议，旧版可选客户端可以继续使用。玩家也可以卸载客户端模组，改用 `/tt settings`。
+从 0.9.0-alpha 或 Beta 2 升级至 1.0.0-beta.3 时，保持 Minecraft 26.3。正常停服后备份世界和 `config/tabandtitles`，只替换服务端 Mod，保留原有配置和世界中的 `tabandtitles.json`。开服后用 `/tt validate` 检查称号。这些版本沿用 v1 显示协议，旧版可选客户端可以继续使用。玩家也可以卸载客户端模组，改用 `/tt settings`。
 
 升级 Minecraft 时，请选择适配目标游戏版本的服务端 Mod、Fabric Loader 和 Fabric API。使用可选客户端的玩家也需要匹配游戏版本的客户端包。请先在世界副本上测试。
 

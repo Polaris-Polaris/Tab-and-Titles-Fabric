@@ -9,6 +9,12 @@
 | Placeholder API / Styled Chat | 3.2.0 / 2.14.0 | Placeholder resolution and single title rendering |
 | LuckPerms | 5.5.85 | Live parent and individual display permissions on a separate dedicated server |
 
+## 1.0.0-beta.3
+
+- The universal JAR passed 328 dedicated server checks, including old data, Carpet and sponsor preferences. A simulated 432,000 ticks with 8 players and 408 titles measured 155 MiB at both endpoints.
+- 158 configuration checks passed. Headless client checks loaded the packaged JAR and exercised native controls at three widths across all 128 lock masks. No interactive client session was run for Beta 3.
+- 通用包通过 328 项独立服务端检查和 158 项配置检查。客户端测试覆盖打包内容和无窗口控件，未启动游戏实机联机。
+
 ## 1.0.0-beta.2
 
 The server probe passed 328 checks and 432,000 accelerated ticks. Both languages link to the exact sponsor URL. The opt-out control runs the player command, display resets preserve the preference, and players can opt back in. The local configuration suite passed 158 checks, including saving and reopening the opt-out flag.

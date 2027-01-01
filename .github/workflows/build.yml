@@ -19,5 +19,5 @@ jobs:
           name: tabandtitles
           if-no-files-found: error
           path: |
-            build/libs/Tab&Titles-fabric-*.jar
-            build/libs/Tab&Titles-Client-fabric-*.jar
+            build/libs/Tab-and-Titles-fabric-*.jar
+            !build/libs/*-migration.jar

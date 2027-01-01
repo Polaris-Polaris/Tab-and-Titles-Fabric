@@ -8,7 +8,28 @@ public final class ClientChecks {
     private static void check(boolean value,String message){
         if(!value)throw new AssertionError(message);
     }
-    public static void main(String[] args){
+    private static void checkUniversalJar() throws Exception {
+        var location=Companion.class.getProtectionDomain().getCodeSource().getLocation();
+        try(var jar=new java.util.jar.JarFile(new java.io.File(location.toURI()))){
+            var manifest=com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(
+                    jar.getInputStream(jar.getJarEntry("fabric.mod.json")),java.nio.charset.StandardCharsets.UTF_8))
+                    .getAsJsonObject();
+            check(manifest.get("environment").getAsString().equals("*"),"universal environment");
+            var entries=manifest.getAsJsonObject("entrypoints");
+            check(entries.size()==2 && entries.getAsJsonArray("server").get(0).getAsString().equals("tt.Titles")
+                    && entries.getAsJsonArray("client").get(0).getAsString().equals("tt.client.Companion"),"side entrypoints");
+            var mixins=manifest.getAsJsonArray("mixins");
+            check(mixins.size()==1 && mixins.get(0).getAsJsonObject().get("environment").getAsString().equals("server"),
+                    "server mixins must stay off clients");
+            check(manifest.getAsJsonObject("breaks").has("tabandtitles_client"),"block duplicate companion");
+            for(var path:List.of("tt/Titles.class","tt/client/Companion.class","tt/wire/DisplayWire.class",
+                    "assets/tabandtitles_client/lang/en_us.json","assets/tabandtitles_client/lang/zh_cn.json",
+                    manifest.get("icon").getAsString(),"tt.mixins.json"))
+                check(jar.getEntry(path)!=null,"missing "+path);
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        checkUniversalJar();
         var keys=DisplayWire.KEYS;
         check(keys.equals(List.of("header","footer","tab","head","actionbar","bossbar","notices")),
                 "v1 wire order must remain stable");

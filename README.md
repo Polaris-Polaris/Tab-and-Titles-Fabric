@@ -2,25 +2,27 @@
 
 # TAB & Titles
 
-**English** · [简体中文](README_zh-CN.md) · [Download Beta 2](https://github.com/Polaris-Polaris/Tab-and-Titles-Fabric/releases/tag/v1.0.0-beta.2) · [Changelog](CHANGELOG.md) · [Test results](docs/testing.md)
+**English** · [简体中文](README_zh-CN.md) · [Download Beta 3](https://github.com/Polaris-Polaris/Tab-and-Titles-Fabric/releases/tag/v1.0.0-beta.3) · [Changelog](CHANGELOG.md) · [Test results](docs/testing.md)
 
-![Build](https://github.com/Polaris-Polaris/Tab-and-Titles-Fabric/actions/workflows/build.yml/badge.svg?branch=main) **1.0.0-beta.2 · Fabric 26.3 · GPL-3.0-only**
+![Build](https://github.com/Polaris-Polaris/Tab-and-Titles-Fabric/actions/workflows/build.yml/badge.svg?branch=main) **1.0.0-beta.3 · Fabric 26.3 · GPL-3.0-only**
 
 Give players titles for mining, building, farming and completing advancements. Show equipped titles in TAB, chat and nameplates. Vanilla players can join and manage titles in a chest menu.
 
 **[Support the author](https://ifdian.net/a/polaris_)** · Each player gets one chat reminder per server login. Click **Don't show again** or use `/tt sponsor off` to opt out permanently on that server. Use `/tt sponsor on` to restore it. No OP or companion required.
 
+Polaris-Polaris designs and maintains this project. AI assisted in generating the code, documentation and icon.
+
 ## Download and install
 
-Open [Releases](https://github.com/Polaris-Polaris/Tab-and-Titles-Fabric/releases/tag/v1.0.0-beta.2) and expand **Assets**. Download the server JAR or unzip the install package and use its `server/mods` folder. The `client/mods` folder is optional. GitHub source archives are for developers.
+Open [Releases](https://github.com/Polaris-Polaris/Tab-and-Titles-Fabric/releases/tag/v1.0.0-beta.3) and expand **Assets**. Download the single universal JAR. GitHub source archives are for developers.
 
 | Where | File for Minecraft 26.3 | Requirements |
 | --- | --- | --- |
-| Dedicated server | `Tab-and-Titles-fabric-26.3-1.0.0-beta.2.jar` | Java 25, Fabric Loader 0.19.5 or newer, matching Fabric API |
+| Dedicated server | `Tab-and-Titles-fabric-26.3-1.0.0-beta.3.jar` | Java 25, Fabric Loader 0.19.5 or newer, matching Fabric API |
 | Vanilla client | No files required | Use `/tt` and `/tt settings` |
-| Optional Fabric client | `Tab-and-Titles-Client-fabric-26.3-1.0.0-beta.2.jar` | Same Fabric requirements, press K |
+| Optional Fabric client | `Tab-and-Titles-fabric-26.3-1.0.0-beta.3.jar` | Same Fabric requirements, press K |
 
-Put each JAR in the appropriate instance's `mods/` directory. Run the server once. The migration JAR is for legacy SQLite imports only. Never load two server builds together.
+Stop the game or server and remove previous TAB & Titles JARs, including the old standalone client if installed. Put the universal JAR in `mods/`. Keep your world and configuration. Client installation only enables the optional settings UI. Singleplayer does not start the title service. The migration JAR is for legacy SQLite imports only. Never load two server builds together.
 
 ## First title
 

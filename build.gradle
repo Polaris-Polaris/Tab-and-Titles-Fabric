@@ -2,7 +2,7 @@ plugins {
     id 'net.fabricmc.fabric-loom' version '1.17.21'
 }
 def mcVersion = '26.3'
-def modVersion = '1.0.0-beta.2'
+def modVersion = '1.0.0-beta.3'
 version = "${modVersion}+mc${mcVersion}"
 def migration = providers.gradleProperty('migration').isPresent()
 group = 'tabandtitles'
@@ -31,7 +31,7 @@ dependencies {
 }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 jar {
-    archiveBaseName = "Tab&Titles-fabric-${mcVersion}"
+    archiveBaseName = "Tab-and-Titles-fabric-${mcVersion}"
     archiveVersion = modVersion
     if (migration) archiveClassifier = 'migration'
     from 'LICENSE'
@@ -68,37 +68,30 @@ tasks.register('probeJar', Jar) {
     from sourceSets.probe.output
 }
 
-// Only the versioned display protocol is shared by these two independent mods.
+// Compile the client separately so the dedicated server never links to client code.
 sourceSets {
     main { java.srcDir 'src/wire/java' }
     companion {
-        java.srcDirs 'src/client/java','src/wire/java'
+        java.srcDir 'src/client/java'
         resources.srcDir 'src/client/resources'
-        compileClasspath += sourceSets.main.compileClasspath
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
     }
 }
-tasks.register('companionJar', Jar) {
-    dependsOn companionClasses
-    archiveFileName = "Tab&Titles-Client-fabric-${mcVersion}-${modVersion}.jar"
+jar {
     from sourceSets.companion.output
-    from 'LICENSE'
+    duplicatesStrategy = DuplicatesStrategy.FAIL
 }
-tasks.named('assemble') { dependsOn 'companionJar' }
-
-// Use the same release and supported game version in both Fabric manifests.
-def manifestVersions = [release: project.version.toString(), minecraft: mcVersion]
-['processResources','processCompanionResources'].each { resourceTask ->
-    tasks.named(resourceTask) {
-        inputs.properties(manifestVersions)
-        filesMatching('fabric.mod.json') { expand(manifestVersions) }
-    }
+processResources {
+    def versions = [release: project.version.toString(), minecraft: mcVersion]
+    inputs.properties(versions)
+    filesMatching('fabric.mod.json') { expand(versions) }
 }
 
 sourceSets {
     clientChecks {
         java.srcDir 'verification/client/java'
         compileClasspath += sourceSets.companion.output + sourceSets.companion.compileClasspath
-        runtimeClasspath = output + compileClasspath
+        runtimeClasspath = output + files(tasks.named('jar').flatMap { it.archiveFile }) + sourceSets.main.compileClasspath
     }
 }
 tasks.register('verifyCompanion', JavaExec) {

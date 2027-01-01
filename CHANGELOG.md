@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.3
+
+- Ship one Fabric JAR for dedicated servers and optional client settings. The server mixins only load on dedicated servers.
+- Keep v1 display packets, player data and configuration unchanged. Remove the old standalone client before installing the universal JAR.
+
 ## 1.0.0-beta.2
 
 - Add matching 【T&T】 icons for the dedicated server and optional client.

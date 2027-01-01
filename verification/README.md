@@ -4,7 +4,7 @@ Run `./gradlew build` on JDK 25. The verifyTitles task loads the documented star
 
 ## Companion and dedicated permission checks
 
-The headless companion check covers all 128 lock masks at each of the three window widths. It applies the changes to the same open screen and checks for overlapping buttons, stale controls and incorrect reset availability.
+The headless companion check loads the built JAR, verifies side-specific entrypoints, mixin scope and packaged assets, then covers all 128 lock masks at each of the three window widths. It applies the changes to the same open screen and checks for overlapping buttons, stale controls and incorrect reset availability.
 
 Use a disposable dedicated server for LuckPerms. The GameTest probe enters the server lifecycle partway through startup. With LuckPerms 5.5.85 it can report TT ALL PASS and then throw an exception in WebEditorStore during shutdown. Always check the end of the process log.
 
